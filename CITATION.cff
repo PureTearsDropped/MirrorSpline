@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below (record the version or commit ID)."
+type: software
+title: "mirrorspline: a residual stream of amounts read on the mirrored line with B-splines whose knots are the seams"
+authors:
+  - name: "PureTearsDropped"
+license: 0BSD
+version: "1.0.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/PureTearsDropped/MirrorSpline"
+abstract: "A residual network in PyTorch whose stream is kept as plain amounts and read at every block on the mirrored line: four half-open pieces (-inf, -1], (-1, 0], [0, 1), [1, inf) glued at 0 and mirrored at +-1, placed in (-2, 2) by an odd curve. Each coordinate is read by the seven cubic B-splines whose knots are exactly the seams, so every weighted sum is C2 across them; the piecewise-linear reading (CReLU split once more at +-1) is included. The reference of each block, the amount on the seam, is learnt as its reciprocal starting at 0, where every coordinate sits at the steepest place. Includes a readout of bags by reaching, tests, and the experiments on bags of sklearn digits (exists, forall, classification; 4 to 32 blocks; 8 seeds) with an ordinary pre-LayerNorm residual SwiGLU stack as reference, and their per-seed results."
+keywords:
+  - "neural network"
+  - "residual network"
+  - "B-spline"
+  - "activation function"
+  - "CReLU"
+  - "length generalization"
