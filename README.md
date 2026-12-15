@@ -1,5 +1,7 @@
 # MirrorSpline
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25238613.svg)](https://doi.org/10.5281/zenodo.25238613)
+
 ⚠️ 生成AI使用・要検証 / AI-assisted; verify.
 
 [日本語は下にあります](#日本語)
@@ -213,6 +215,10 @@ Mean / worst over 8 seeds, test accuracy in %. Bags are scored at length 500.
   - [range-maps](https://github.com/PureTearsDropped/range-maps) (the half-open types and maps)
   - [typed-reach-nn](https://github.com/PureTearsDropped/typed-reach-nn) (outputs that are certain once they reach)
 
+## Citation
+
+Version 1.0.0: DOI [10.5281/zenodo.25238613](https://doi.org/10.5281/zenodo.25238613). See also `CITATION.cff`.
+
 ## License
 
 0BSD.
@@ -291,4 +297,6 @@ out(read(V(s_L · z)))
   - `pieces-recip-fixed` の結果は、`experiments/train.py` そのもので作りました。
   - どちらで作った結果かは、`results.json` の `runner` に書いてあります。
 
-近い先行研究は、英語の部分の「Nearby work」に並べました。ライセンスは 0BSD です。
+近い先行研究は、英語の部分の「Nearby work」に並べました。
+
+引用するときは、1.0.0 の DOI [10.5281/zenodo.25238613](https://doi.org/10.5281/zenodo.25238613)（`CITATION.cff` も参照）を使ってください。ライセンスは 0BSD です。
