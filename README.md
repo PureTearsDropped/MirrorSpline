@@ -1,6 +1,6 @@
 # MirrorSpline
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25238613.svg)](https://doi.org/10.5281/zenodo.25238613)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25266030.svg)](https://doi.org/10.5281/zenodo.25266030)
 
 ⚠️ 生成AI使用・要検証 / AI-assisted; verify.
 
@@ -234,7 +234,8 @@ Mean / worst over 8 seeds, test accuracy in %. Bags are scored at length 500.
 
 ## Citation
 
-Version 1.0.0: DOI [10.5281/zenodo.25238613](https://doi.org/10.5281/zenodo.25238613). See also `CITATION.cff`.
+Version 1.1.0: DOI [10.5281/zenodo.25266030](https://doi.org/10.5281/zenodo.25266030). Version 1.0.0: DOI
+[10.5281/zenodo.25238613](https://doi.org/10.5281/zenodo.25238613). See also `CITATION.cff`.
 
 ## License
 
@@ -317,4 +318,4 @@ out(read(V(s_L · z)))
 
 近い先行研究は、英語の部分の「Nearby work」に並べました。
 
-引用するときは、1.0.0 の DOI [10.5281/zenodo.25238613](https://doi.org/10.5281/zenodo.25238613)（`CITATION.cff` も参照）を使ってください。ライセンスは 0BSD です。
+引用するときは、使った版の DOI（1.1.0：[10.5281/zenodo.25266030](https://doi.org/10.5281/zenodo.25266030)、1.0.0：[10.5281/zenodo.25238613](https://doi.org/10.5281/zenodo.25238613)。`CITATION.cff` も参照）を使ってください。ライセンスは 0BSD です。
