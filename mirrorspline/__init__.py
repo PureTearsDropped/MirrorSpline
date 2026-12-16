@@ -4,7 +4,8 @@ at ±1) with cubic B-splines whose knots are the seams, and a learnt reference p
 from .core import CURVES, READINGS, BoundedLinear, place, read, read_bspline, read_pieces
 from .net import REFERENCES, MirrorSplineNet, region
 from .reach import KAPPA, reach_logit
+from .tolerance import interval, tolerance_loss
 
-__version__ = '1.0.0'
+__version__ = '1.1.0'
 __all__ = ['CURVES', 'READINGS', 'REFERENCES', 'BoundedLinear', 'MirrorSplineNet', 'KAPPA', 'place', 'read',
-           'read_bspline', 'read_pieces', 'reach_logit', 'region']
+           'read_bspline', 'read_pieces', 'reach_logit', 'region', 'interval', 'tolerance_loss']

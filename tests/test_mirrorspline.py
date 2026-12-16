@@ -7,7 +7,7 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from mirrorspline import (CURVES, REFERENCES, BoundedLinear, MirrorSplineNet, place, reach_logit, read_bspline,  # noqa: E402
-                          read_pieces, region)
+                          read_pieces, region, interval, tolerance_loss)
 
 torch.set_default_dtype(torch.float64)
 
@@ -85,6 +85,21 @@ def test_reach():
     assert lg[0] > 0 and lg[1] < 0
     mask = torch.tensor([[True, True, False], [True, True, True]])
     assert reach_logit(z, mask)[0] < 0                                        # the padded item does not count
+
+
+
+
+def test_tolerance():
+    y = torch.tensor([1.0, 1.0, 1.0])
+    out = torch.tensor([[0.8, 1.1], [1.2, 1.5], [0.5, 0.9]])                 # inside the band; lo above y; hi below y
+    l = tolerance_loss(out, y, 0.25, reduction='none')
+    assert l[0] == 0 and abs(l[1] - 0.2 ** 2 - 0.25 ** 2) < 1e-12 and abs(l[2] - 0.25 ** 2 - 0.1 ** 2) < 1e-12
+    eps = torch.tensor([0.25, 0.6, 0.6])                                      # one tolerance per example
+    assert abs(tolerance_loss(out, y, eps, reduction='none')[1] - 0.2 ** 2) < 1e-12
+    o = out.clone().requires_grad_(True); tolerance_loss(o[:1], y[:1], 0.25).backward()
+    assert o.grad.abs().sum() == 0                                            # no gradient inside the tolerance
+    lo, hi, mid, decided = interval(torch.tensor([[0.0, 1.0], [1.0, 0.0]]))
+    assert mid[0] == 0.5 and decided.tolist() == [True, False]
 
 
 if __name__ == '__main__':

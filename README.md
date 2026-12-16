@@ -51,6 +51,11 @@ out(read(V(s_L · z)))
 - **Bags** (sets of items) are read by reaching (`reach_logit`). Each item gives evidence softplus(z_i) ≥ 0, and the
   bag is decided once the largest evidence reaches 1. For ∃ the side reached is "true"; for ∀ it is "false" (one
   counterexample is enough).
+- **Continuous values with a tolerance** (`tolerance_loss`, `interval`). The net gives two outputs, lo ("y is at
+  least lo") and hi ("y is at most hi"). Each side is right inside a band of width ε on its own side of y
+  (y − ε ≤ lo ≤ y, y ≤ hi ≤ y + ε), and gets no gradient there. ε is one number or one value per example. The two
+  sides are separate outputs, so they can contradict each other (lo > hi); `interval` returns that as "undecided".
+  This form is not evaluated in the experiments below.
 
 ```python
 import torch
@@ -61,6 +66,15 @@ X = torch.rand(32, 100, 64)                                # 32 bags of 100 item
 logit = reach_logit(net(X).squeeze(-1))                    # ∃: > 0 means some item reached
 places = []; net(X[0], places)                             # the place y of every block, if you want to look
 print(net.references())                                    # the learnt c_l = 1/|s_l| (∞ before training)
+```
+
+```python
+from mirrorspline import MirrorSplineNet, interval, tolerance_loss
+
+net = MirrorSplineNet(d_in=10, d=16, L=4, d_out=2)          # out[..., 0] = lo, out[..., 1] = hi
+x, y = torch.randn(64, 10), torch.randn(64)
+loss = tolerance_loss(net(x), y, eps=0.3)                  # eps: a number, or a tensor like y (per-example tolerance)
+lo, hi, mid, decided = interval(net(x))                    # decided is False where lo > hi
 ```
 
 Floating point: far amounts round to the ends ±2. With `'tanh'` this happens from |z/c| ≈ 20 in float64 and ≈ 10
@@ -211,6 +225,9 @@ Mean / worst over 8 seeds, test accuracy in %. Bags are scored at length 500.
 - **Data-dependent initialisation** (LSUV, Mishkin & Matas, 2016): another way to set c; not used here.
 - **Reading a bag by its largest item**: max pooling in multiple-instance learning (e.g. Ilse et al., 2018).
 - **Length generalisation** (e.g. Anil et al., 2022).
+- **Tolerance and bounds for continuous values**: the ε-insensitive loss of support-vector regression (Vapnik, 1995);
+  a lower and an upper bound from separate outputs, as in quantile regression with two quantiles (Koenker & Bassett,
+  1978).
 - **Related repositories by the same author**:
   - [range-maps](https://github.com/PureTearsDropped/range-maps) (the half-open types and maps)
   - [typed-reach-nn](https://github.com/PureTearsDropped/typed-reach-nn) (outputs that are certain once they reach)
@@ -258,6 +275,7 @@ out(read(V(s_L · z)))
   - `'fixed'`：c = 1 のまま学びません。
 - **重み**（`weights`）：`'bounded'`（既定）は (−1, 1) の重み W = v/(1 + |v|) です。`'plain'` は `nn.Linear` です。
 - **袋の読み**（`reach_logit`）：各要素の根拠 softplus(z_i) ≥ 0 の最大が 1 に届いたら確定します。∃ では届く側が「真」、∀ では「偽」（反例 1 つで足りる）です。
+- **許容誤差つきの連続値**（`tolerance_loss`、`interval`）：網は 2 つの値 lo（「y は lo 以上」）と hi（「y は hi 以下」）を出します。それぞれ自分の側の幅 ε の中（y − ε ≤ lo ≤ y、y ≤ hi ≤ y + ε）なら正解で、そこでは勾配が 0 です。ε は 1 つの数でも、例ごとの値でもかまいません。2 つは別の出力なので矛盾（lo > hi）もありえます。`interval` はそれを「決まらない」として返します。この形は下の実験では評価していません。
 
 浮動小数では、遠い量は端の ±2 に丸まります。`'tanh'` では float64 で |z/c| が 20 くらい、float32 で 10 くらいから、`'one'` では float64 で 10⁸ くらい、float32 で 5·10³ くらいからです。そこでも B スプラインの読みは定義されています。
 
